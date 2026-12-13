@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice & Culture | Customer CRM</title>
+<style>
+:root{--ink:#20251f;--muted:#697168;--gold:#b99a54;--cream:#f7f5ef;--line:#e7e4da;--white:#fff;--green:#3f604b;--red:#a23d32;--shadow:0 12px 35px rgba(32,37,31,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+aside{background:#202820;color:#f7f5ef;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{padding:5px 12px 22px;border-bottom:1px solid #465044}.brand-mark{width:38px;height:38px;border:1px solid #c8b071;border-radius:50%;display:grid;place-items:center;color:#d7c18b;font-family:Georgia,serif;font-size:22px;margin-bottom:15px}.brand h1{font:600 15px/1.4 Georgia,serif;letter-spacing:1.4px;margin:0}.brand p{font-size:10px;letter-spacing:2px;color:#c8b071;margin:7px 0 0}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#aeb6a8;padding:0 12px}.nav{display:grid;gap:6px}.nav button{background:transparent;border:0;color:#dfe4db;text-align:left;padding:12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#354236;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin-top:auto;padding:14px;border:1px solid #465044;border-radius:12px;color:#cbd2c5;font-size:12px}.side-note strong{display:block;color:#e6d2a0;margin-bottom:4px}
+main{min-width:0;padding:28px clamp(18px,3vw,44px) 44px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.topbar h2{font:500 clamp(24px,3vw,34px)/1.2 Georgia,serif;margin:7px 0 0}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:9px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:23px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:0 3px 14px rgba(30,35,28,.025)}.stat .label{color:var(--muted);font-size:12px}.stat .value{font:500 27px Georgia,serif;margin-top:7px}.stat .sub{font-size:11px;color:var(--muted);margin-top:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:20px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.panel-head h3{font:500 21px Georgia,serif;margin:0}.panel-head p{color:var(--muted);margin:4px 0 0;font-size:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--line)}.search{position:relative;flex:1;min-width:200px}.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:8px;background:#fcfbf8;outline:none}.search span{position:absolute;left:12px;top:9px;color:var(--muted)}.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);max-width:190px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#777d72;background:#fbfaf6;padding:13px 16px;border-bottom:1px solid var(--line)}td{padding:14px 16px;border-bottom:1px solid #f0eee8;vertical-align:middle}tbody tr:hover{background:#fdfcf8}.customer{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:10px;background:#eee8d8;color:#756039;display:grid;place-items:center;font-weight:700}.customer strong{display:block;font-size:13px}.customer small{color:var(--muted);font-size:11px}.pill{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:11px;font-weight:600;background:#f1eee5;color:#6c6042}.pill.green{background:#e7f1e8;color:#356344}.pill.blue{background:#e8eff8;color:#375d8c}.pill.orange{background:#fbefdd;color:#8b632a}.pill.red{background:#f8e8e5;color:#9b4439}.muted{color:var(--muted)}.row-actions{display:flex;gap:5px}.empty{text-align:center;padding:50px 15px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font:20px Georgia,serif;margin-bottom:5px}.foot{padding:13px 20px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,25,20,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10;overflow:auto}.modal{background:#fff;border-radius:16px;width:min(820px,100%);max-height:94vh;overflow:auto;box-shadow:0 24px 90px rgba(0,0,0,.25)}.modal-head{padding:22px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}.modal-head h3{font:24px Georgia,serif;margin:0}.close{border:0;background:#f3f1ea;border-radius:8px;width:34px;height:34px;font-size:20px}.form-body{padding:22px 25px}.section-title{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9a8249;font-weight:800;margin:4px 0 13px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:23px}.field{display:flex;flex-direction:column;gap:6px}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#4f574e}.field input,.field select,.field textarea{width:100%;border:1px solid #dddcd3;border-radius:8px;padding:10px 11px;outline:none;background:#fff;min-width:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b99a5420}.field textarea{min-height:75px;resize:vertical}.auto-note{font-size:11px;color:var(--muted);margin-top:-12px;margin-bottom:18px}.modal-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:15px 25px;display:flex;justify-content:space-between;gap:10px}.toast{position:fixed;bottom:20px;right:20px;background:#26382b;color:white;padding:13px 17px;border-radius:10px;box-shadow:var(--shadow);z-index:30}.notice{background:#fff8e6;border:1px solid #ead9a7;color:#67552a;padding:13px 15px;border-radius:10px;font-size:12px;margin-bottom:18px}.secondary-view{padding:25px}.secondary-view h3{font:25px Georgia,serif;margin:0 0 10px}.secondary-view p{color:var(--muted);max-width:720px}.secondary-view .btn{margin-top:10px}
+@media(max-width:950px){.shell{grid-template-columns:78px minmax(0,1fr)}aside{padding:20px 10px}.brand{padding:5px 9px 18px}.brand h1,.brand p,.nav-label,.nav button .nav-text,.side-note{display:none}.brand-mark{margin:auto}.nav button{justify-content:center;padding:13px 8px}.nav .ico{font-size:19px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.shell{display:block}aside{padding:9px 12px;flex-direction:row;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}.brand{border:0;padding:0}.brand-mark{width:34px;height:34px;font-size:19px}.nav{display:flex;gap:3px}.nav button{padding:9px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;flex-wrap:wrap}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:23px}.fields{grid-template-columns:1fr}.field.wide,.field.full{grid-column:auto}.modal-backdrop{padding:7px}.form-body{padding:18px}.modal-head,.modal-foot{padding:15px 18px}.panel-head{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}}
+
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top right,#e7dfc9 0,transparent 38%),#f7f5ef}.login-card{width:min(420px,100%);background:#fff;border:1px solid #e7e4da;border-radius:18px;padding:34px;box-shadow:0 20px 60px rgba(32,37,31,.12)}.login-mark{width:48px;height:48px;border:1px solid #b99a54;border-radius:50%;display:grid;place-items:center;color:#b99a54;font:26px Georgia,serif;margin-bottom:18px}.login-card h1{font:500 28px/1.2 Georgia,serif;margin:0 0 7px}.login-card p{color:#697168;margin:0 0 24px}.login-field{display:grid;gap:7px;margin:15px 0}.login-field label{font-size:12px;font-weight:700;color:#4f574e}.login-field input{width:100%;padding:12px;border:1px solid #dddcd3;border-radius:9px;background:#fff}.login-error{color:#a23d32;font-size:12px;min-height:18px;margin:8px 0}.login-submit{width:100%;border:0;border-radius:9px;padding:12px;background:#3f604b;color:#fff;font-weight:700}.login-foot{font-size:11px!important;margin:18px 0 0!important}
+
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form class="login-card" id="loginForm">
+    <div class="login-mark">S</div>
+    <div class="eyebrow">SPICE & CULTURE · EXPORTS</div>
+    <h1>Welcome back</h1>
+    <p>Sign in to access your customer workspace.</p>
+    <div class="login-field"><label for="loginUsername">Username</label><input id="loginUsername" name="username" autocomplete="username" required></div>
+    <div class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div>
+    <div id="loginError" class="login-error" role="alert"></div>
+    <button class="login-submit" type="submit">Sign in</button>
+    <p class="login-foot">For authorised team members only.</p>
+  </form>
+</div>
+<div id="appRoot" class="hidden">
+<div class="shell">
+<aside>
+  <div class="brand"><div class="brand-mark">S</div><h1>SPICE & CULTURE</h1><p>EXPORTS · SRI LANKA</p></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-view="customers"><span class="ico">▦</span><span class="nav-text">Customer database</span></button>
+    <button data-view="followups"><span class="ico">↗</span><span class="nav-text">Follow-ups</span></button>
+    <button data-view="purchases"><span class="ico">◇</span><span class="nav-text">Purchases</span></button>
+  </nav>
+  <div class="side-note"><strong>Customer relationships, thoughtfully managed.</strong>Keep buyer details, outreach and order history in one place.</div>
+</aside>
+<main>
+  <div class="topbar">
+    <div><div class="eyebrow">Sales workspace / CRM</div><h2 id="pageTitle">Customer database</h2></div>
+    <div class="top-actions"><button class="btn" id="exportBtn">↓ Export CSV</button><button class="btn" id="backupBtn">Backup data</button><button class="btn primary" id="addBtn">＋ Add customer</button></div>
+  </div>
+  <div class="notice"><strong>Prototype storage:</strong> records are saved in this browser on this device. To edit the same live database on two devices, this page needs a connected cloud database; see the note in “Read me” below.</div>
+  <section id="customersView">
+    <div class="stats">
+      <div class="stat"><div class="label">Total contacts</div><div class="value" id="statTotal">0</div><div class="sub">Customers and prospects</div></div>
+      <div class="stat"><div class="label">Active opportunities</div><div class="value" id="statActive">0</div><div class="sub">Leads still in progress</div></div>
+      <div class="stat"><div class="label">Converted buyers</div><div class="value" id="statConverted">0</div><div class="sub">Status marked converted</div></div>
+      <div class="stat"><div class="label">Lifetime purchase value</div><div class="value" id="statRevenue">LKR 0</div><div class="sub">Based on recorded orders</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>All customers</h3><p>Manage buyers, importers, distributors and prospects.</p></div><button class="btn primary" id="addBtn2">＋ Add customer</button></div>
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Search name, country, email, contact…"></div><select id="statusFilter"><option value="">All progress statuses</option><option>New Lead</option><option>Contacted</option><option>Sample Requested</option><option>Sample Sent</option><option>Quotation Sent</option><option>Negotiation</option><option>Converted to Customer</option><option>Follow-up Due</option><option>On Hold</option><option>Lost</option></select><select id="countryFilter"><option value="">All countries</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Country / region</th><th>Progress</th><th>Follow-ups</th><th>Purchases</th><th>Last purchase</th><th>Total purchases</th><th>Actions</th></tr></thead><tbody id="customerRows"></tbody></table><div class="empty" id="emptyState"><strong>No customers added yet</strong>Click “Add customer” to create your first buyer record.</div></div>
+      <div class="foot"><span id="rowCount">0 records</span><span>Tip: use the search and status filters to focus your pipeline.</span></div>
+    </div>
+  </section>
+  <section id="followupsView" class="panel secondary-view hidden"><h3>Follow-up activity</h3><p>Log each email, phone call, WhatsApp message or meeting against a customer. Your follow-up history is stored in this browser and included in your JSON backup.</p><button class="btn primary" id="addFollowBtn">＋ Log follow-up</button><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Date</th><th>Customer</th><th>Method</th><th>Outcome</th><th>Next follow-up</th><th>Action</th></tr></thead><tbody id="followRows"></tbody></table></div></section>
+  <section id="purchasesView" class="panel secondary-view hidden"><h3>Purchase history</h3><p>Record every order so customer purchase count, last-purchase amount and lifetime purchase value can be calculated from actual purchase records.</p><button class="btn primary" id="addPurchaseBtn">＋ Record purchase</button><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Date</th><th>Customer</th><th>Order / invoice</th><th>Amount (LKR)</th><th>Currency</th><th>Payment status</th><th>Action</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></section>
+</main>
+</div>
+<div id="modalHost"></div><div id="toastHost"></div>
+</div><!-- end appRoot -->
+<script>
+// Basic client-side access gate. Do not use for sensitive data: credentials in a static HTML file can be inspected.
+const CRM_USERS = {
+  'MethulVithanage': 'Methul2005',
+  'RanjithVithanage': 'Ranjith1968'
+};
+const loginScreen=document.getElementById('loginScreen');
+const appRoot=document.getElementById('appRoot');
+function showCRM(){loginScreen.classList.add('hidden');appRoot.classList.remove('hidden');}
+if(sessionStorage.getItem('spiceCultureCRM_loggedIn')==='yes') showCRM();
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const username=document.getElementById('loginUsername').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(Object.prototype.hasOwnProperty.call(CRM_USERS,username) && CRM_USERS[username]===password){
+    sessionStorage.setItem('spiceCultureCRM_loggedIn','yes');
+    document.getElementById('loginError').textContent='';
+    showCRM();
+  }else{
+    document.getElementById('loginError').textContent='Incorrect username or password. Please try again.';
+    document.getElementById('loginPassword').value='';
+  }
+});
+
+const STORAGE_KEY='spiceCultureCRM_v1';
+const STATUSES=['New Lead','Contacted','Sample Requested','Sample Sent','Quotation Sent','Negotiation','Converted to Customer','Follow-up Due','On Hold','Lost'];
+let db=loadDB(), currentView='customers';
+function loadDB(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{customers:[],purchases:[],followups:[]}}catch(e){return {customers:[],purchases:[],followups:[]}}}
+function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));renderAll()}
+function id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n,currency='LKR'){return new Intl.NumberFormat('en-LK',{style:'currency',currency:currency==='LKR'?'LKR':currency,maximumFractionDigits:2}).format(Number(n)||0)}
+function fmtDate(s){if(!s)return '—';const d=new Date(s+'T00:00:00');return isNaN(d)?'—':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+function customerName(cid){return db.customers.find(c=>c.id===cid)?.name||'Unknown customer'}
+function customerMetrics(c){const ps=db.purchases.filter(p=>p.customerId===c.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));return {followups:db.followups.filter(f=>f.customerId===c.id).length,purchases:ps.length,last:ps[0]||null,total:ps.reduce((s,p)=>s+(Number(p.amountLKR)||0),0)}}
+function statusClass(s){if(s==='Converted to Customer')return 'green';if(['Negotiation','Quotation Sent','Sample Sent'].includes(s))return 'blue';if(s==='Follow-up Due')return 'orange';if(s==='Lost')return 'red';return ''}
+function initials(s){return (s||'?').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+function renderCustomers(){
+ const query=document.getElementById('search').value.toLowerCase(), sf=document.getElementById('statusFilter').value, cf=document.getElementById('countryFilter').value;
+ const countries=[...new Set(db.customers.map(c=>c.country).filter(Boolean))].sort();
+ const select=document.getElementById('countryFilter'), old=select.value;
+ select.innerHTML='<option value="">All countries</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('');select.value=countries.includes(old)?old:'';
+ const filtered=db.customers.filter(c=>(!query||[c.name,c.country,c.region,c.email,c.mobile,c.contactName,c.contactNumber,c.address].some(v=>(v||'').toLowerCase().includes(query)))&&(!sf||c.status===sf)&&(!cf||c.country===cf));
+ document.getElementById('customerRows').innerHTML=filtered.map(c=>{const m=customerMetrics(c);return `<tr><td><div class="customer"><div class="avatar">${esc(initials(c.name))}</div><div><strong>${esc(c.name)}</strong><small>${esc(c.email||c.mobile||'No contact details')}</small></div></div></td><td>${esc(c.country||'—')}<div class="muted" style="font-size:11px">${esc(c.region||'')}</div></td><td><span class="pill ${statusClass(c.status)}">${esc(c.status||'New Lead')}</span></td><td>${m.followups}</td><td>${m.purchases}</td><td>${m.last?fmtDate(m.last.date):'—'}${m.last?`<div class="muted" style="font-size:11px">${money(m.last.amountLKR)}</div>`:''}</td><td><strong>${money(m.total)}</strong></td><td><div class="row-actions"><button class="btn small" onclick="editCustomer('${c.id}')">Edit</button><button class="btn small" onclick="quickFollow('${c.id}')">＋ Follow-up</button><button class="btn small danger" onclick="deleteCustomer('${c.id}')">Delete</button></div></td></tr>`}).join('');
+ document.getElementById('emptyState').classList.toggle('hidden',filtered.length>0);document.getElementById('rowCount').textContent=`${filtered.length} of ${db.customers.length} records`;
+ document.getElementById('statTotal').textContent=db.customers.length;
+ document.getElementById('statActive').textContent=db.customers.filter(c=>!['Converted to Customer','Lost','On Hold'].includes(c.status)).length;
+ document.getElementById('statConverted').textContent=db.customers.filter(c=>c.status==='Converted to Customer').length;
+ document.getElementById('statRevenue').textContent=money(db.purchases.reduce((s,p)=>s+(Number(p.amountLKR)||0),0));
+}
+function renderFollowups(){document.getElementById('followRows').innerHTML=db.followups.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(f=>`<tr><td>${fmtDate(f.date)}</td><td>${esc(customerName(f.customerId))}</td><td>${esc(f.method)}</td><td>${esc(f.outcome||'—')}</td><td>${fmtDate(f.nextDate)}</td><td><button class="btn small danger" onclick="deleteRecord('followups','${f.id}')">Delete</button></td></tr>`).join('')}
+function renderPurchases(){document.getElementById('purchaseRows').innerHTML=db.purchases.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(p=>`<tr><td>${fmtDate(p.date)}</td><td>${esc(customerName(p.customerId))}</td><td>${esc(p.invoice||'—')}</td><td><strong>${money(p.amountLKR)}</strong></td><td>${esc(p.currency||'LKR')}${p.amountForeign?` <span class="muted">${esc(p.amountForeign)}</span>`:''}</td><td><select class="payment-status-select" aria-label="Change payment status" onchange="changePaymentStatus('${p.id}',this.value)" style="border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:#fff;color:var(--ink)">${['Unpaid','Partially Paid','Paid','Refunded','Cancelled'].map(s=>`<option ${s===(p.paymentStatus||'Unpaid')?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small danger" onclick="deleteRecord('purchases','${p.id}')">Delete</button></td></tr>`).join('')}
+function renderAll(){renderCustomers();renderFollowups();renderPurchases()}
+function switchView(view){currentView=view;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));['customers','followups','purchases'].forEach(v=>document.getElementById(v+'View').classList.toggle('hidden',v!==view));document.getElementById('pageTitle').textContent=({customers:'Customer database',followups:'Follow-up activity',purchases:'Purchase history'})[view];document.getElementById('addBtn').textContent=view==='customers'?'＋ Add customer':view==='followups'?'＋ Log follow-up':'＋ Record purchase';document.getElementById('addBtn').onclick=()=>view==='customers'?openCustomer():view==='followups'?openFollowup():openPurchase()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+document.getElementById('search').addEventListener('input',renderCustomers);document.getElementById('statusFilter').addEventListener('change',renderCustomers);document.getElementById('countryFilter').addEventListener('change',renderCustomers);
+document.getElementById('addBtn').onclick=()=>openCustomer();document.getElementById('addBtn2').onclick=()=>openCustomer();
+function customerOptions(selected=''){return '<option value="">Select customer…</option>'+db.customers.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+function field(label,name,value='',type='text',opts=null,cls=''){let control=opts?`<select name="${name}" ${name==='customerId'?'required':''}>${opts}</select>`:type==='textarea'?`<textarea name="${name}">${esc(value)}</textarea>`:`<input name="${name}" type="${type}" value="${esc(value)}" ${['name'].includes(name)?'required':''}>`;return `<div class="field ${cls}"><label>${label}</label>${control}</div>`}
+function showModal(title,body,onSave,saveText='Save record'){document.getElementById('modalHost').innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h3>${title}</h3><button class="close" type="button" id="closeModal">×</button></div><form id="recordForm"><div class="form-body">${body}</div><div class="modal-foot"><button class="btn" type="button" id="cancelModal">Cancel</button><button class="btn primary" type="submit">${saveText}</button></div></form></div></div>`;
+ document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;document.getElementById('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});document.getElementById('recordForm').onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());onSave(obj)}}
+function closeModal(){document.getElementById('modalHost').innerHTML=''}
+function openCustomer(c=null){c=c||{};const body=`<div class="section-title">Company / customer details</div><div class="fields">
+${field('Company or customer name *','name',c.name||'')}${field('Country','country',c.country||'')}${field('Region / state / province','region',c.region||'')}
+${field('Address','address',c.address||'','','','wide')}${field('Customer type','type',c.type||'Importer','', '<option>Importer</option><option>Distributor</option><option>Wholesaler</option><option>Retailer</option><option>Agent</option><option>Direct Customer</option><option>Other</option>')}
+${field('Mobile number','mobile',c.mobile||'','tel')}${field('Email address','email',c.email||'','email')}${field('Website','website',c.website||'','url')}
+</div><div class="section-title">Sales contact & progress</div><div class="fields">
+${field('Contact person name','contactName',c.contactName||'')}${field('Contact person number','contactNumber',c.contactNumber||'','tel')}${field('Progress / status','status',c.status||'New Lead','',STATUSES.map(s=>`<option ${s===(c.status||'New Lead')?'selected':''}>${s}</option>`).join(''))}
+${field('Lead source','source',c.source||'')}${field('Assigned to','owner',c.owner||'')}${field('Notes','notes',c.notes||'','textarea','', 'full')}
+</div><p class="auto-note">Follow-up count, purchase count, last-purchase details and lifetime purchase total are calculated automatically from the activity tabs.</p>`;
+ showModal(c.id?'Edit customer':'Add a customer',body,obj=>{const record={...c,...obj,id:c.id||id('CUS'),createdAt:c.createdAt||new Date().toISOString()};if(c.id)db.customers=db.customers.map(x=>x.id===c.id?record:x);else db.customers.push(record);saveDB();closeModal();toast(c.id?'Customer updated':'Customer added')},c.id?'Save changes':'Add customer')}
+function editCustomer(cid){const c=db.customers.find(x=>x.id===cid);if(c)openCustomer(c)}
+function openFollowup(cid=''){if(!db.customers.length){toast('Add a customer first');return}const body=`<div class="fields">${field('Customer *','customerId','', '',customerOptions(cid),'full')}${field('Contact date','date',new Date().toISOString().slice(0,10),'date')}${field('Method','method','','','<option>Email</option><option>Phone</option><option>WhatsApp</option><option>Video Call</option><option>Meeting</option><option>Other</option>')}${field('Next follow-up date','nextDate','','date')}${field('Outcome / summary','outcome','','textarea','','full')}${field('Notes','notes','','textarea','','full')}</div>`;
+ showModal('Log a follow-up',body,obj=>{if(!obj.customerId){toast('Please select a customer');return}db.followups.push({...obj,id:id('FU')});saveDB();closeModal();toast('Follow-up logged')},'Save follow-up')}
+function quickFollow(cid){openFollowup(cid)}
+function deleteCustomer(cid){
+ const customer=db.customers.find(c=>c.id===cid);
+ if(!customer)return;
+ const purchaseCount=db.purchases.filter(p=>p.customerId===cid).length;
+ const followupCount=db.followups.filter(f=>f.customerId===cid).length;
+ const detail=(purchaseCount||followupCount)?` This will also permanently delete ${purchaseCount} purchase record(s) and ${followupCount} follow-up record(s) linked to this customer.`:'';
+ if(!confirm(`Delete “${customer.name}”?${detail} Export a backup first if you may need these records.`))return;
+ db.customers=db.customers.filter(c=>c.id!==cid);
+ db.purchases=db.purchases.filter(p=>p.customerId!==cid);
+ db.followups=db.followups.filter(f=>f.customerId!==cid);
+ saveDB();
+ toast('Customer and linked records deleted');
+}
+function openPurchase(cid=''){if(!db.customers.length){toast('Add a customer first');return}const body=`<div class="fields">${field('Customer *','customerId','', '',customerOptions(cid),'full')}${field('Purchase date','date',new Date().toISOString().slice(0,10),'date')}${field('Invoice / order number','invoice','')}${field('Amount in LKR *','amountLKR','','number')}${field('Original currency','currency','','','<option>LKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>CAD</option><option>NZD</option><option>AED</option><option>Other</option>')}${field('Amount in original currency','amountForeign','','number')}${field('Payment status','paymentStatus','','','<option>Unpaid</option><option>Partially Paid</option><option>Paid</option><option>Refunded</option><option>Cancelled</option>')}${field('Products / order details','details','','textarea','','full')}</div><p class="auto-note">Enter the LKR equivalent in “Amount in LKR” so customer lifetime totals are comparable.</p>`;
+ showModal('Record a purchase',body,obj=>{if(!obj.customerId){toast('Please select a customer');return}if(!obj.amountLKR||Number(obj.amountLKR)<0){toast('Enter a valid LKR amount');return}db.purchases.push({...obj,id:id('PO')});saveDB();closeModal();toast('Purchase recorded')},'Save purchase')}
+function changePaymentStatus(purchaseId,newStatus){
+ const purchase=db.purchases.find(p=>p.id===purchaseId);
+ if(!purchase)return;
+ if(!['Unpaid','Partially Paid','Paid','Refunded','Cancelled'].includes(newStatus))return;
+ purchase.paymentStatus=newStatus;
+ saveDB();
+ toast('Payment status updated to '+newStatus);
+}
+function deleteRecord(collection,rid){if(!confirm('Delete this record? This cannot be undone unless you have a backup.'))return;db[collection]=db[collection].filter(x=>x.id!==rid);saveDB();toast('Record deleted')}
+document.getElementById('addFollowBtn').onclick=()=>openFollowup();document.getElementById('addPurchaseBtn').onclick=()=>openPurchase();
+function toast(msg){const host=document.getElementById('toastHost');host.innerHTML=`<div class="toast">${esc(msg)}</div>`;setTimeout(()=>host.innerHTML='',2500)}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+document.getElementById('exportBtn').onclick=()=>{const headers=['Customer ID','Company / Customer Name','Country','Region','Address','Mobile','Email','Progress','Number of Follow-ups','Contact Person','Contact Number','Number of Purchases','Last Purchase Date','Last Purchase Amount (LKR)','Total Purchases (LKR)','Customer Type','Website','Lead Source','Assigned To','Notes'];const rows=db.customers.map(c=>{const m=customerMetrics(c);return [c.id,c.name,c.country,c.region,c.address,c.mobile,c.email,c.status,m.followups,m.purchases?c.contactName:c.contactName,c.contactNumber,m.purchases,m.last?.date||'',m.last?.amountLKR||'',m.total,c.type,c.website,c.source,c.owner,c.notes]});download('spice-culture-customers.csv',[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV exported')};
+document.getElementById('backupBtn').onclick=()=>download('spice-culture-crm-backup.json',JSON.stringify(db,null,2),'application/json');
+renderAll();
+</script>
+</body>
+</html>
